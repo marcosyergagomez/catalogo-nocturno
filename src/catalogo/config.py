@@ -1,6 +1,7 @@
-from typing import Mapping
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
-from dataclasses import dataclass,field
+
 
 @dataclass(frozen=True)
 class Config:
@@ -8,6 +9,7 @@ class Config:
     tamano_lote: int = 500
     carpeta_cuarentena: Path = field(default_factory=lambda: Path("cuarentena"))
     nivel_log: str = "INFO"
+
 
 def cargar_config(entorno: Mapping[str, str]) -> Config:
     dsn = entorno.get("CATALOGO_DSN", "").strip()
@@ -27,4 +29,3 @@ def cargar_config(entorno: Mapping[str, str]) -> Config:
         carpeta_cuarentena=Path(carpeta),
         nivel_log=nivel_log,
     )
-

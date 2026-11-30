@@ -10,7 +10,7 @@ dependencies = ["psycopg[binary]>=3.2"]
 catalogo = "catalogo.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -16,9 +16,7 @@ DSN = os.environ.get(
 )
 SQL_CREAR = Path(__file__).resolve().parents[1] / "sql" / "001_crear_productos.sql"
 
-CABECERA = (
-    "code\tproduct_name\tbrands\tcountries_tags\tlast_modified_t\tnutriscore_grade\n"
-)
+CABECERA = "code\tproduct_name\tbrands\tcountries_tags\tlast_modified_t\tnutriscore_grade\n"
 MUESTRA = CABECERA + (
     "8410000000001\tLeche entera\tGranja\ten:spain\t1774000000\tb\n"
     "8410000000002\tYogur\tLácteos\ten:spain,en:france\t1774000001\ta\n"

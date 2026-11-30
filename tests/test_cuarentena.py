@@ -1,5 +1,7 @@
 import json
+
 from catalogo.cuarentena import escribir_cuarentena
+
 
 def test_escribir_cuarentena(tmp_path):
     ruta = tmp_path / "cuarentena.jsonl"

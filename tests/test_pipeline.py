@@ -15,9 +15,7 @@ DSN = os.environ.get(
 )
 SQL_CREAR = Path(__file__).resolve().parents[1] / "sql" / "001_crear_productos.sql"
 
-CABECERA = (
-    "code\tproduct_name\tbrands\tcountries_tags\tlast_modified_t\tnutriscore_grade\n"
-)
+CABECERA = "code\tproduct_name\tbrands\tcountries_tags\tlast_modified_t\tnutriscore_grade\n"
 # 2 España válidas, 1 filtrada (no España), 1 rechazada (nombre vacío)
 MUESTRA = CABECERA + (
     "8410000000001\tLeche entera\tGranja\ten:spain\t1774000000\tb\n"
@@ -63,19 +61,13 @@ def test_pipeline_primera_carga_y_idempotencia(conn, muestra_gz, tmp_path):
         duracion_s=primera.duracion_s,
     )
 
-    filas = conn.execute(
-        "select code, product_name from productos order by code"
-    ).fetchall()
+    filas = conn.execute("select code, product_name from productos order by code").fetchall()
     assert filas == [
         ("8410000000001", "Leche entera"),
         ("8410000000002", "Yogur"),
     ]
 
-    motivos = [
-        line
-        for line in ruta_q.read_text(encoding="utf-8").splitlines()
-        if line
-    ]
+    motivos = [line for line in ruta_q.read_text(encoding="utf-8").splitlines() if line]
     assert len(motivos) == 1
     assert "product_name vacío" in motivos[0]
 

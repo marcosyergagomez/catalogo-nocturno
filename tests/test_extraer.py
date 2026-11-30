@@ -1,7 +1,7 @@
-import pytest
-from pathlib import Path
-from catalogo.extraer import leer_tsv_gz
 import gzip
+
+from catalogo.extraer import leer_tsv_gz
+
 
 def test_leer_tsv_gz(tmp_path):
     ruta = tmp_path / "catalogo.tsv.gz"
