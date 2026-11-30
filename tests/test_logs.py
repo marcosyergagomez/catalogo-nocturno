@@ -10,10 +10,12 @@ def test_sin_variable_el_nivel_es_info():
 
 
 def test_lee_el_nivel_del_entorno():
-    config = cargar_config({
-        "CATALOGO_DSN": "postgresql://x",
-        "CATALOGO_LOG_NIVEL": "warning",
-    })
+    config = cargar_config(
+        {
+            "CATALOGO_DSN": "postgresql://x",
+            "CATALOGO_LOG_NIVEL": "warning",
+        }
+    )
     assert config.nivel_log == "WARNING"
 
 

@@ -1,15 +1,16 @@
 import os
-import logging
-from catalogo.extraer import leer_tsv_gz
-from catalogo.validar import validar
-from catalogo.cuarentena import escribir_cuarentena
-from catalogo.cargar import cargar_lote
-from practica.lotes import lotes
-from dataclasses import dataclass
-from catalogo.config import cargar_config
-from catalogo.logs import configurar_logs
 import time
+from dataclasses import dataclass
+
 import psycopg
+
+from catalogo.cargar import cargar_lote
+from catalogo.config import cargar_config
+from catalogo.cuarentena import escribir_cuarentena
+from catalogo.extraer import leer_tsv_gz
+from catalogo.logs import configurar_logs
+from catalogo.validar import validar
+from practica.lotes import lotes
 
 
 @dataclass
@@ -23,7 +24,7 @@ class Metricas:
     duracion_s: float = 0
 
 
-def pipeline(ruta,conn,ruta_cuarentena, tamano_lote):
+def pipeline(ruta, conn, ruta_cuarentena, tamano_lote):
     metricas = Metricas()
     inicio = time.perf_counter()
     filas = leer_tsv_gz(ruta)
@@ -32,7 +33,7 @@ def pipeline(ruta,conn,ruta_cuarentena, tamano_lote):
 
     for fila in filas:
         metricas.leidas += 1
-        if not "en:spain" in fila["countries_tags"].split(","):
+        if "en:spain" not in fila["countries_tags"].split(","):
             metricas.filtradas += 1
             continue
         fila_validada = validar(fila)
@@ -42,7 +43,7 @@ def pipeline(ruta,conn,ruta_cuarentena, tamano_lote):
         else:
             metricas.validas += 1
             validas.append(fila_validada[0])
-    lotes_validos = lotes(validas,tamano_lote)
+    lotes_validos = lotes(validas, tamano_lote)
     escribir_cuarentena(rechazadas, ruta_cuarentena)
     for lote in lotes_validos:
         metricas.lotes += 1
@@ -53,8 +54,14 @@ def pipeline(ruta,conn,ruta_cuarentena, tamano_lote):
     metricas.duracion_s = segundos
     return metricas
 
+
 if __name__ == "__main__":
     config = cargar_config(os.environ)
     configurar_logs(config)
     with psycopg.connect(config.dsn) as conn:
-        pipeline("data/raw/muestra.tsv.gz", conn, config.carpeta_cuarentena / "cuarentena.jsonl", config.tamano_lote)
+        pipeline(
+            "data/raw/muestra.tsv.gz",
+            conn,
+            config.carpeta_cuarentena / "cuarentena.jsonl",
+            config.tamano_lote,
+        )
