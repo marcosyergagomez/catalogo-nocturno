@@ -29,12 +29,13 @@ La tabla `productos` tiene `code` (clave primaria), `product_name`, `brands`, `l
 - `src/catalogo/config.py`: `Config` y `cargar_config` leen el entorno y fallan al arrancar si falta el DSN.
 - `src/catalogo/logs.py`: nivel de log desde la configuración.
 - `src/catalogo/cli.py`: `catalogo run --fichero ... --fecha ...`. Métricas en JSON por stdout, logs por stderr.
-- `sql/001_crear_productos.sql` y Postgres 16 en `infra/docker-compose.yml`.
+- `sql/001_crear_productos.sql` y Postgres 16 en `infra/docker-compose.yml` (el SQL se aplica al crear el volumen).
+- `.github/workflows/ci.yml`: ruff y pytest con Postgres en cada push/PR.
 - Tests de extracción, validación, carga, idempotencia del pipeline, configuración, logs, la CLI y los ejercicios de `src/practica/`.
 
 ## Qué falta
 
-Integración continua. La muestra real del export no se sube a Git: hay que colocarla en `data/raw/`. `--fecha` se valida y queda en el log; todavía no filtra filas.
+La muestra real del export no se sube a Git: hay que colocarla en `data/raw/`. `--fecha` se valida y queda en el log; todavía no filtra filas.
 
 ## Cómo ejecutarlo
 

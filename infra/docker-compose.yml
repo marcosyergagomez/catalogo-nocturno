@@ -10,5 +10,6 @@ services:
       - "5432:5432"
     volumes:
       - aulanorte_pg:/var/lib/postgresql/data
+      - ../sql/001_crear_productos.sql:/docker-entrypoint-initdb.d/001_crear_productos.sql:ro
 volumes:
   aulanorte_pg:
