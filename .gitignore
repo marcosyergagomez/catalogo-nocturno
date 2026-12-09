@@ -13,3 +13,4 @@ cuarentena/
 # Export real de Open Food Facts (demasiado grande para git)
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/muestra.tsv.gz
