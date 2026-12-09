@@ -32,7 +32,7 @@ def conn():
     except psycopg.OperationalError as error:
         pytest.skip(f"Postgres no está disponible ({error}). ¿docker start aulanorte-pg?")
 
-    connection.execute("drop table if exists productos")
+    connection.execute("drop table if exists productos cascade")
     connection.execute(SQL_CREAR.read_text(encoding="utf-8"))
     yield connection
     connection.close()

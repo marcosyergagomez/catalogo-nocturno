@@ -30,7 +30,7 @@ def _tabla_lista():
         conexion = psycopg.connect(DSN, autocommit=True)
     except psycopg.OperationalError as error:
         pytest.skip(f"Postgres no está disponible ({error}). ¿docker start aulanorte-pg?")
-    conexion.execute("drop table if exists productos")
+    conexion.execute("drop table if exists productos cascade")
     conexion.execute(SQL_CREAR.read_text(encoding="utf-8"))
     conexion.close()
 
