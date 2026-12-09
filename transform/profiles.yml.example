@@ -1,0 +1,15 @@
+# Copia esto a ~/.dbt/profiles.yml (fuera del repo).
+# La contraseña sale del entorno: nunca la escribas aquí ni en Git.
+
+catalogo_nocturno:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: aulanorte
+      password: "{{ env_var('CATALOGO_PG_PASSWORD') }}"
+      dbname: aulanorte
+      schema: analytics
+      threads: 2
