@@ -11,5 +11,7 @@ services:
     volumes:
       - aulanorte_pg:/var/lib/postgresql/data
       - ../sql/001_crear_productos.sql:/docker-entrypoint-initdb.d/001_crear_productos.sql:ro
+      - ../sql/002_crear_raw_ventas.sql:/docker-entrypoint-initdb.d/002_crear_raw_ventas.sql:ro
+      - ../sql/003_crear_marts.sql:/docker-entrypoint-initdb.d/003_crear_marts.sql:ro
 volumes:
   aulanorte_pg:
